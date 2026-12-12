@@ -11,3 +11,8 @@ data/chroma/*
 data/documents.json
 
 .DS_Store
+
+#.venv
+.venv/
+venv/
+env/
