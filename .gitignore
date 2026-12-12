@@ -2,6 +2,10 @@
 __pycache__/
 *.pyc
 
+#test cache
+.pytest_cache/
+.deepeval/
+
 data/uploads/*
 !data/uploads/.gitkeep
 

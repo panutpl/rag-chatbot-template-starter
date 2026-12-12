@@ -1,4 +1,4 @@
-Test_Cases=[
+TEST_CASES=[
     {
         "question": "What is the difference between crc and checksum?",
     
