@@ -3,6 +3,7 @@ import json
 import urllib.request
 
 import pytest
+from .result_logger import save_results_to_csv
 
 from deepeval import assert_test
 from deepeval.models import OllamaModel
@@ -17,10 +18,12 @@ from .test_data import TEST_CASES   #only inside the exact same folder (package)
 
 # Llama 3.2 1B acts as our evaluation judge
 judge_model = OllamaModel(
-    model="llama3.2:1b",
+    model="gemma3:12b",
     base_url="http://localhost:11434",
     temperature=0
 )
+
+
 
 
 def ask_rag_chatbot(question):
@@ -38,14 +41,14 @@ def ask_rag_chatbot(question):
         method="POST"
     )
 
-    with urllib.request.urlopen(request, timeout=180) as response:
+    with urllib.request.urlopen(request, timeout=280) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
 @pytest.mark.parametrize("data", TEST_CASES)
 def test_rag_chatbot(data):
 
-    # Step 1: Send question to our RAG application
+    # Step 1: Send question to RAG application
     response = ask_rag_chatbot(data["question"])
 
     # Step 2: Extract chatbot answer
@@ -78,5 +81,36 @@ def test_rag_chatbot(data):
         )
     ]
 
-    # Step 6: Execute evaluation
-    assert_test(test_case, metrics)
+    # Step 6: Execute metrics and collect results
+    result = {
+        "question": data["question"],
+        "expected_answer": data["expected_answer"],
+        "actual_answer": actual_answer,
+        "retrieval_context": " | ".join(retrieval_context)
+    }
+
+    all_passed = True
+
+    for metric in metrics:
+
+        metric.measure(test_case)
+
+        metric_name = metric.__class__.__name__
+
+        result[f"{metric_name}_score"] = metric.score
+        result[f"{metric_name}_reason"] = metric.reason
+
+        if metric.score is None or metric.score < metric.threshold:
+            all_passed = False
+
+    # Step 7: Record overall status
+    result["overall_status"] = "PASS" if all_passed else "FAIL"
+
+    # Step 8: Save results before reporting test failure
+    save_results_to_csv(result)
+
+    print("\nEvaluation Results:")
+    print(result)
+
+    # Step 9: Let pytest report the final status
+    assert all_passed, "One or more DeepEval metrics failed."
