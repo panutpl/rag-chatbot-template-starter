@@ -22,8 +22,8 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4.1-mini"
 
     # Ollama Local
-    ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "llama3.1"
+    ollama_base_url: str = "http://host.docker.internal:11434"
+    ollama_model: str = "qwen2.5:7b"
 
     # Gemini
     gemini_api_key: Optional[str] = None

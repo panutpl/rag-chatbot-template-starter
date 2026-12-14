@@ -1,0 +1,25 @@
+question,expected_answer,actual_answer,retrieval_context,AnswerRelevancyMetric_score,AnswerRelevancyMetric_reason,FaithfulnessMetric_score,FaithfulnessMetric_reason,overall_status
+What is the difference between crc and checksum?,"Checksum uses 1's complement arithmetic to add data segments and generate a checksum. CRC uses binary division and a predefined generator polynomial. CRC generally provides more reliable error detection, while some error patterns may go undetected by checksum.","Cyclic Redundancy Check (CRC) and checksum differ in their error detection methods. CRC is based on binary division and appends redundant bits to the transmitted data so that the data becomes exactly divisible by a predefined generator polynomial. In contrast, a checksum uses addition to sum segments of data and then calculates the 1’s complement of the sum to generate the checksum.","r has occur
+4. 
+Cyclic Redundancy Check (CRC) 
+• CRC is based on binary division, unlike checksum which uses addition; redundant CRC bits are appended so the transmitted data becomes 
+exactly divisible by a predefined generator polynomial. | r has occur
+4. 
+Cyclic Redundancy Check (CRC) 
+• CRC is based on binary division, unlike checksum which uses addition; redundant CRC bits are appended so the transmitted data becomes 
+exactly divisible by a predefined generator polynomial. | ction and does not provide error correction. 
+• Some error patterns may go undetected, especially when errors cancel each other during addition. 
+• Less reliable compared to advanced techniques like Cyclic Redundancy Check (CRC). 
+Checksum - Operation at Sender's Side 
+• The data is divided into k segments, each of m bits. 
+• All segments are added using 1’s complement arithmetic. 
+• The 1’s complement of the final sum is calculated to generate the checksum. 
+• The checksum is appended to the data and transmitted to the receiver. 
+Checksum - Operation at Receiver's Side 
+• All received segments, including the checksum, are added using 1’s complement arithmetic. 
+• If the final result is all 1s, the data is considered error-free.. 
+• Otherwise, the data is discarded, indicating that an error has occur
+4. 
+Cyclic Redundancy Check (CRC) 
+• CRC is based on binary division, unlike checksum which uses addition; redundant CRC bits are appended so the transmitted data becomes 
+exactly divisibl",1.0,"The score is 1.00 because the output directly and accurately addresses the question about the difference between CRC and checksum, with no irrelevant information present.",1.0,"The score is 1.0 because there are no contradictions, indicating the actual output perfectly aligns with the retrieval context – fantastic work!",PASS
